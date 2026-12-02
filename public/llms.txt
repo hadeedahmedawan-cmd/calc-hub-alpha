@@ -1,0 +1,36 @@
+# CalcHub
+
+> 155+ free online calculators and converters for finance, health, math, unit conversion, everyday utilities, engineering, cooking, DIY, auto, and business. All calculations run client-side in your browser — no signup required.
+
+CalcHub is a static, client-side calculator hub at https://calc-hub.xyz. Each tool lives at `/c/<slug>`, category hubs live at `/category/<slug>`, and in-depth methodology guides live at `/guides/<slug>`.
+
+## Core pages
+- [Home](/): Searchable index of every calculator, grouped by category.
+- [Brain Games](/games): 18 free browser-based brain games and logic puzzles (Sudoku, 2048, Word Guess, Minesweeper, Tic Tac Toe, Connect 4, and more).
+- [Guides](/guides): Plain-English guides explaining the formulas and edge cases behind the calculators.
+- [About](/about): Methodology, editorial standards, and verification process.
+- [Privacy Policy](/privacy): Client-side privacy model, cookie consent, and analytics disclosures.
+- [Terms of Service](/terms): Informational use terms and liability disclaimers.
+- [Contact](/contact): Bug reports, formula corrections, and calculator requests.
+
+## Popular calculators
+- [Mortgage Calculator](/c/mortgage): Monthly payment, total interest and payoff estimate.
+- [Loan Calculator](/c/loan): Amortized monthly payment for any loan.
+- [Compound Interest](/c/compound-interest): Grow savings with compounding over time.
+- [Income Tax Estimate](/c/income-tax): Approximate 2026 US federal income tax using IRS single-filer brackets.
+- [BMI Calculator](/c/bmi): Body Mass Index from height and weight.
+- [Calorie Calculator](/c/calorie): Daily calorie needs (Mifflin–St Jeor).
+- [Percentage Calculator](/c/percentage): X% of Y, plus percent change.
+- [Age Calculator](/c/age): Exact age in years, months and days.
+- [Unit Converter — Length](/c/length-converter): Meters, feet, miles, kilometers and more.
+- [Currency Converter](/c/currency-converter): Live exchange rates between world currencies.
+- [QR Code Generator](/c/qr-code): Instant QR codes for URLs, text or vCards.
+- [Password Generator](/c/password): Cryptographically strong random passwords.
+
+## Popular brain games
+- [Sudoku](/games/sudoku): Classic 9x9 number logic puzzle with easy, medium, and hard levels.
+- [2048](/games/2048): Slide and merge number tiles to reach 2048.
+- [Word Guess](/games/wordle-clone): Unlimited five-letter word deduction game.
+- [Minesweeper](/games/minesweeper): Clear the minefield using number clues.
+- [Tic Tac Toe](/games/tic-tac-toe): Two-player or practice 3x3 strategy classic.
+- [Snake](/games/snake): Classic arcade snake in your browser.
