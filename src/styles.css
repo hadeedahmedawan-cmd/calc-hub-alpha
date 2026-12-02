@@ -1,0 +1,202 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --shadow-card: 0 1px 2px oklch(0.25 0.025 215 / 0.06), 0 4px 16px oklch(0.25 0.025 215 / 0.06);
+  --shadow-pop: 0 10px 36px oklch(0.25 0.025 215 / 0.12);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Warm ivory canvas, deep matte teal, sand + clay accents. */
+  --background: oklch(0.972 0.009 88);
+  --foreground: oklch(0.255 0.025 215);
+  --card: oklch(0.988 0.006 88);
+  --card-foreground: oklch(0.255 0.025 215);
+  --popover: oklch(0.988 0.006 88);
+  --popover-foreground: oklch(0.255 0.025 215);
+  --primary: oklch(0.43 0.075 192);
+  --primary-foreground: oklch(0.985 0.006 88);
+  --secondary: oklch(0.935 0.022 165);
+  --secondary-foreground: oklch(0.32 0.05 192);
+  --muted: oklch(0.945 0.012 85);
+  --muted-foreground: oklch(0.5 0.025 100);
+  --accent: oklch(0.925 0.035 75);
+  --accent-foreground: oklch(0.33 0.055 192);
+  --destructive: oklch(0.55 0.15 28);
+  --destructive-foreground: oklch(0.985 0.006 88);
+  --success: oklch(0.54 0.14 162);
+  --success-foreground: oklch(0.985 0.006 88);
+  --warning: oklch(0.76 0.14 82);
+  --warning-foreground: oklch(0.255 0.025 215);
+  --border: oklch(0.89 0.016 85);
+  --input: oklch(0.89 0.016 85);
+  --ring: oklch(0.58 0.07 192);
+  --chart-1: oklch(0.5 0.075 192);
+  --chart-2: oklch(0.62 0.095 40);
+  --chart-3: oklch(0.74 0.1 85);
+  --chart-4: oklch(0.52 0.06 250);
+  --chart-5: oklch(0.6 0.07 150);
+  --sidebar: oklch(0.96 0.01 88);
+  --sidebar-foreground: oklch(0.255 0.025 215);
+  --sidebar-primary: oklch(0.43 0.075 192);
+  --sidebar-primary-foreground: oklch(0.985 0.006 88);
+  --sidebar-accent: oklch(0.925 0.035 75);
+  --sidebar-accent-foreground: oklch(0.33 0.055 192);
+  --sidebar-border: oklch(0.89 0.016 85);
+  --sidebar-ring: oklch(0.58 0.07 192);
+}
+
+.dark {
+  --background: oklch(0.2 0.02 205);
+  --foreground: oklch(0.95 0.01 88);
+  --card: oklch(0.245 0.022 205);
+  --card-foreground: oklch(0.95 0.01 88);
+  --popover: oklch(0.245 0.022 205);
+  --popover-foreground: oklch(0.95 0.01 88);
+  --primary: oklch(0.74 0.09 185);
+  --primary-foreground: oklch(0.2 0.02 205);
+  --secondary: oklch(0.3 0.025 190);
+  --secondary-foreground: oklch(0.95 0.01 88);
+  --muted: oklch(0.29 0.02 205);
+  --muted-foreground: oklch(0.72 0.02 150);
+  --accent: oklch(0.32 0.03 120);
+  --accent-foreground: oklch(0.95 0.01 88);
+  --destructive: oklch(0.68 0.14 25);
+  --destructive-foreground: oklch(0.985 0.006 88);
+  --success: oklch(0.68 0.14 162);
+  --success-foreground: oklch(0.2 0.02 205);
+  --warning: oklch(0.78 0.14 82);
+  --warning-foreground: oklch(0.2 0.02 205);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.62 0.07 190);
+  --chart-1: oklch(0.74 0.09 185);
+  --chart-2: oklch(0.7 0.1 40);
+  --chart-3: oklch(0.8 0.1 85);
+  --chart-4: oklch(0.68 0.07 250);
+  --chart-5: oklch(0.7 0.08 150);
+  --sidebar: oklch(0.245 0.022 205);
+  --sidebar-foreground: oklch(0.95 0.01 88);
+  --sidebar-primary: oklch(0.74 0.09 185);
+  --sidebar-primary-foreground: oklch(0.2 0.02 205);
+  --sidebar-accent: oklch(0.32 0.03 120);
+  --sidebar-accent-foreground: oklch(0.95 0.01 88);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.62 0.07 190);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    /* Soft teal glow top-center, faint sand glow top-right. Matte, not glossy. */
+    background-image:
+      radial-gradient(1100px 420px at 50% -140px, oklch(0.9 0.05 185 / 0.45), transparent 70%),
+      radial-gradient(700px 360px at 100% 0, oklch(0.93 0.05 75 / 0.5), transparent 70%);
+    background-repeat: no-repeat;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(1100px 420px at 50% -140px, oklch(0.4 0.06 190 / 0.35), transparent 70%),
+      radial-gradient(700px 360px at 100% 0, oklch(0.4 0.05 70 / 0.25), transparent 70%);
+  }
+
+  /* Thin two-tone stripe across the very top of every page. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, oklch(0.43 0.075 192), oklch(0.62 0.095 40));
+    z-index: 50;
+  }
+
+  ::selection {
+    background: oklch(0.43 0.075 192 / 0.22);
+  }
+
+  a,
+  button,
+  summary {
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      transform 0.15s ease;
+  }
+}
+
+@utility game-board-frame {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
