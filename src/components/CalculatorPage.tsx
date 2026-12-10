@@ -1,7 +1,8 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import type { Calculator, CalculatorContent as CalculatorContentData, ComputeResult } from "@/lib/calculators/types";
 import { AdSlot } from "@/components/AdSlot";
+import { EmbedModal } from "@/components/EmbedModal";
 import { ALL_CALCULATORS, slugifyCategory } from "@/lib/calculators/registry";
 import { CATEGORY_DISCLAIMERS } from "@/lib/calculators/disclaimers";
 import { toneFor } from "@/lib/calculators/category-colors";
@@ -32,7 +33,15 @@ function renderResult(r: ComputeResult): ReactNode {
   return r as ReactNode;
 }
 
-export function CalculatorPage({ calc }: { calc: Calculator }) {
+export function CalculatorPage({
+  calc,
+  embedMode = false,
+  embedWidgetId = "",
+}: {
+  calc: Calculator;
+  embedMode?: boolean;
+  embedWidgetId?: string;
+}) {
   const initial = useMemo(() => {
     const o: Record<string, string> = {};
     for (const f of calc.fields ?? []) o[f.name] = f.default != null ? String(f.default) : "";
@@ -42,6 +51,28 @@ export function CalculatorPage({ calc }: { calc: Calculator }) {
   const [result, setResult] = useState<ReactNode>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!embedMode) return;
+    const sendHeight = () => {
+      window.parent.postMessage(
+        {
+          type: "CALCHUB_EMBED_HEIGHT",
+          wid: embedWidgetId,
+          height: document.documentElement.scrollHeight,
+        },
+        "*"
+      );
+    };
+    sendHeight();
+    const observer = new ResizeObserver(sendHeight);
+    observer.observe(document.body);
+    window.addEventListener("resize", sendHeight);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", sendHeight);
+    };
+  }, [embedMode, embedWidgetId, result, error]);
 
   const run = async () => {
     if (!calc.compute) return;
@@ -58,24 +89,31 @@ export function CalculatorPage({ calc }: { calc: Calculator }) {
   };
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-10">
-      <nav aria-label="Breadcrumb" className="mb-6 text-xs text-muted-foreground">
-        <Link to="/" className="hover:text-foreground">Home</Link>
-        <span className="mx-2">/</span>
-        <Link to="/category/$slug" params={{ slug: slugifyCategory(calc.category) }} className="hover:text-foreground">
-          {calc.category}
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-foreground">{calc.name}</span>
-      </nav>
+    <main className={embedMode ? "mx-auto max-w-2xl px-4 py-5" : "mx-auto max-w-2xl px-4 py-10"}>
+      {!embedMode && (
+        <nav aria-label="Breadcrumb" className="mb-6 text-xs text-muted-foreground">
+          <Link to="/" className="hover:text-foreground">Home</Link>
+          <span className="mx-2">/</span>
+          <Link to="/category/$slug" params={{ slug: slugifyCategory(calc.category) }} className="hover:text-foreground">
+            {calc.category}
+          </Link>
+          <span className="mx-2">/</span>
+          <span className="text-foreground">{calc.name}</span>
+        </nav>
+      )}
       <div className="mb-3 h-1 w-10 rounded-full" style={{ backgroundColor: toneFor(calc.category) }} />
-      <h1 className="text-3xl font-bold tracking-tight text-foreground">{calc.name}</h1>
-      <p className="mt-2 text-muted-foreground">{calc.description}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h1 className={embedMode ? "text-xl font-bold tracking-tight text-foreground" : "text-3xl font-bold tracking-tight text-foreground"}>
+          {calc.name}
+        </h1>
+        {!embedMode && <EmbedModal slug={calc.slug} title={calc.name} />}
+      </div>
+      {!embedMode && <p className="mt-2 text-muted-foreground">{calc.description}</p>}
 
       {calc.custom ? (
-        <div className="mt-8">{calc.custom()}</div>
+        <div className={embedMode ? "mt-5" : "mt-8"}>{calc.custom()}</div>
       ) : (
-        <div className="mt-8 space-y-4">
+        <div className={embedMode ? "mt-5 space-y-4" : "mt-8 space-y-4"}>
           {(calc.fields ?? []).map((f) => (
             <div key={f.name} className="space-y-1.5">
               <label className="text-sm font-medium text-foreground" htmlFor={f.name}>
@@ -148,11 +186,15 @@ export function CalculatorPage({ calc }: { calc: Calculator }) {
         </div>
       )}
 
-      <AdSlot slot={CALC_MID_SLOT} format="auto" minHeight={250} label="Sponsored" className="mt-8" />
+      {!embedMode && (
+        <>
+          <AdSlot slot={CALC_MID_SLOT} format="auto" minHeight={250} label="Sponsored" className="mt-8" />
 
-      {calc.content && <CalculatorContentSection content={calc.content} />}
+          {calc.content && <CalculatorContentSection content={calc.content} />}
 
-      <RelatedCalculators calc={calc} />
+          <RelatedCalculators calc={calc} />
+        </>
+      )}
     </main>
   );
 }
