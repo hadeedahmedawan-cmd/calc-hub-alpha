@@ -5,7 +5,7 @@ import { GAMES } from "@/lib/games/registry";
 import { SITE } from "@/lib/site";
 import { GUIDES } from "@/lib/guides";
 
-const LASTMOD = "2026-12-01";
+const LASTMOD = "2026-12-10";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
@@ -14,6 +14,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const staticPages = [
           "/",
           "/games",
+          "/embed",
           "/about",
           "/privacy",
           "/terms",
