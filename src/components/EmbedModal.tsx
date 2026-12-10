@@ -11,11 +11,15 @@ export function EmbedModal({ slug, title }: EmbedModalProps) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [copied, setCopied] = useState<"html" | "wp" | null>(null);
 
-  const calcUrl = `https://calc-hub.xyz/calc/${slug}`;
+  const calcUrl = `https://calc-hub.xyz/c/${slug}`;
+  const safeTitle = title
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 
   const htmlSnippet = `<div class="calchub-embed" data-calchub-tool="${slug}" data-theme="${theme}">
   <p class="calchub-credit">
-    Powered by <a href="${calcUrl}" target="_blank" rel="noopener">${title} — CalcHub</a>
+    Powered by <a href="${calcUrl}" target="_blank" rel="noopener">${safeTitle} — CalcHub</a>
   </p>
 </div>
 <script async src="https://calc-hub.xyz/embed.js"></script>`;
