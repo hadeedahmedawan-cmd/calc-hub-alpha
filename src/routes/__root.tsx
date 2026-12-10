@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -127,9 +128,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ...(ADSENSE_CLIENT
         ? [
             {
-              async: true,
-              src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`,
-              crossOrigin: "anonymous" as const,
+              children: `if(!window.location.pathname.startsWith('/embed/')){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}';s.crossOrigin='anonymous';document.head.appendChild(s);}`,
             },
           ]
         : []),
@@ -150,6 +149,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               name: "CalcHub",
               url: SITE,
               logo: `${SITE}/apple-touch-icon.png`,
+              sameAs: ["https://github.com/hadeedahmedawan-cmd/calc-hub-alpha"],
               contactPoint: {
                 "@type": "ContactPoint",
                 contactType: "customer support",
@@ -193,13 +193,16 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const location = useLocation();
+  const isEmbed = location.pathname.startsWith("/embed/");
+
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteHeader />
-      <GamesPromoBanner />
+      {!isEmbed && <SiteHeader />}
+      {!isEmbed && <GamesPromoBanner />}
       <Outlet />
-      <SiteFooter />
-      <CookieConsent />
+      {!isEmbed && <SiteFooter />}
+      {!isEmbed && <CookieConsent />}
     </QueryClientProvider>
   );
 }
