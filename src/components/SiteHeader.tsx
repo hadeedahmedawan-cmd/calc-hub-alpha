@@ -13,7 +13,11 @@ import {
   Code2,
   FlaskConical,
 } from "lucide-react";
-import { ALL_CALCULATORS, CATEGORY_SLUGS } from "@/lib/calculators/registry";
+import {
+  ALL_CALCULATORS,
+  CATEGORIES,
+  CATEGORY_SLUGS,
+} from "@/lib/calculators/registry";
 import { SITE_NAME } from "@/lib/site";
 
 export function SiteHeader() {
@@ -55,8 +59,6 @@ export function SiteHeader() {
     document.addEventListener("mousedown", onOutside);
     return () => document.removeEventListener("mousedown", onOutside);
   }, []);
-
-  const categories = Object.entries(CATEGORY_SLUGS);
 
   const results =
     query.trim().length > 1
@@ -114,17 +116,17 @@ export function SiteHeader() {
 
               {catOpen && (
                 <div className="absolute left-0 mt-2 w-72 rounded-2xl border border-border bg-card p-2 shadow-xl z-50">
-                  {categories.map(([slug, meta]) => (
+                  {CATEGORIES.map((cat) => (
                     <Link
-                      key={slug}
+                      key={cat.id}
                       to="/category/$slug"
-                      params={{ slug }}
+                      params={{ slug: CATEGORY_SLUGS[cat.id] }}
                       onClick={() => setCatOpen(false)}
                       className="flex items-center justify-between px-3 py-2 rounded-xl text-sm hover:bg-muted transition-colors"
                     >
-                      <span className="font-medium">{meta.name}</span>
+                      <span className="font-medium">{cat.name}</span>
                       <span className="text-xs text-muted-foreground">
-                        {ALL_CALCULATORS.filter((c) => c.category === meta.id).length}
+                        {ALL_CALCULATORS.filter((c) => c.category === cat.id).length}
                       </span>
                     </Link>
                   ))}
@@ -280,15 +282,15 @@ export function SiteHeader() {
               Categories
             </p>
             <div className="grid grid-cols-2 gap-1 mt-1">
-              {categories.map(([slug, meta]) => (
+              {CATEGORIES.map((cat) => (
                 <Link
-                  key={slug}
+                  key={cat.id}
                   to="/category/$slug"
-                  params={{ slug }}
+                  params={{ slug: CATEGORY_SLUGS[cat.id] }}
                   onClick={() => setMenuOpen(false)}
                   className="px-3 py-2 rounded-lg text-sm text-muted-foreground hover:bg-muted"
                 >
-                  {meta.name}
+                  {cat.name}
                 </Link>
               ))}
             </div>
