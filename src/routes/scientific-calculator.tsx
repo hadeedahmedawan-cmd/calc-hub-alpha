@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { AdUnit } from "@/components/AdUnit";
 import { ScientificCalculatorSuite } from "@/components/ScientificCalculatorSuite";
 import { seoHead, SITE, SITE_NAME } from "@/lib/site";
 
@@ -169,14 +168,10 @@ function ScientificCalculatorPage() {
           </p>
         </section>
 
-        <AdUnit slot="" className="my-2" />
-
         {/* Interactive 6-Mode Calculator Suite */}
         <section aria-label="Scientific and Graphing Calculator Workspace">
           <ScientificCalculatorSuite />
         </section>
-
-        <AdUnit slot="" className="my-2" />
 
         {/* Overview & Core Architecture */}
         <section className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-6">
