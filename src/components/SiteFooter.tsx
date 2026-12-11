@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Calculator } from "lucide-react";
-import { ALL_CALCULATORS, CATEGORY_SLUGS } from "@/lib/calculators/registry";
+import {
+  ALL_CALCULATORS,
+  CATEGORIES,
+  CATEGORY_SLUGS,
+} from "@/lib/calculators/registry";
 import { SITE_NAME } from "@/lib/site";
 
 export function SiteFooter() {
-  const catEntries = Object.entries(CATEGORY_SLUGS);
-
   return (
     <footer className="border-t border-border bg-card mt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
@@ -28,14 +30,14 @@ export function SiteFooter() {
           <div>
             <h3 className="text-sm font-semibold mb-3">Categories</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              {catEntries.slice(0, 6).map(([slug, meta]) => (
-                <li key={slug}>
+              {CATEGORIES.slice(0, 6).map((cat) => (
+                <li key={cat.id}>
                   <Link
                     to="/category/$slug"
-                    params={{ slug }}
+                    params={{ slug: CATEGORY_SLUGS[cat.id] }}
                     className="hover:text-primary transition-colors"
                   >
-                    {meta.name}
+                    {cat.name}
                   </Link>
                 </li>
               ))}
@@ -46,14 +48,14 @@ export function SiteFooter() {
           <div>
             <h3 className="text-sm font-semibold mb-3">More Categories</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              {catEntries.slice(6).map(([slug, meta]) => (
-                <li key={slug}>
+              {CATEGORIES.slice(6).map((cat) => (
+                <li key={cat.id}>
                   <Link
                     to="/category/$slug"
-                    params={{ slug }}
+                    params={{ slug: CATEGORY_SLUGS[cat.id] }}
                     className="hover:text-primary transition-colors"
                   >
-                    {meta.name}
+                    {cat.name}
                   </Link>
                 </li>
               ))}
