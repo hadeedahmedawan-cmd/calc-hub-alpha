@@ -10,16 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SitemapDotXmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ScientificCalculatorRouteImport } from './routes/scientific-calculator'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GamesIndexRouteImport } from './routes/games.index'
+import { Route as EmbedIndexRouteImport } from './routes/embed.index'
 import { Route as GuidesMortgageVsRentRouteImport } from './routes/guides.mortgage-vs-rent'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as GamesSlugRouteImport } from './routes/games.$slug'
+import { Route as EmbedSlugRouteImport } from './routes/embed.$slug'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as CSlugRouteImport } from './routes/c.$slug'
 
@@ -28,9 +31,14 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+const SitemapDotXmlRoute = SitemapDotXmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScientificCalculatorRoute = ScientificCalculatorRouteImport.update({
+  id: '/scientific-calculator',
+  path: '/scientific-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -63,6 +71,11 @@ const GamesIndexRoute = GamesIndexRouteImport.update({
   path: '/games/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EmbedIndexRoute = EmbedIndexRouteImport.update({
+  id: '/embed/',
+  path: '/embed/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuidesMortgageVsRentRoute = GuidesMortgageVsRentRouteImport.update({
   id: '/guides/mortgage-vs-rent',
   path: '/guides/mortgage-vs-rent',
@@ -76,6 +89,11 @@ const GuidesSlugRoute = GuidesSlugRouteImport.update({
 const GamesSlugRoute = GamesSlugRouteImport.update({
   id: '/games/$slug',
   path: '/games/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmbedSlugRoute = EmbedSlugRouteImport.update({
+  id: '/embed/$slug',
+  path: '/embed/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CategorySlugRoute = CategorySlugRouteImport.update({
@@ -94,13 +112,16 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/scientific-calculator': typeof ScientificCalculatorRoute
+  '/sitemap.xml': typeof SitemapDotXmlRoute
   '/terms': typeof TermsRoute
   '/c/$slug': typeof CSlugRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/embed/$slug': typeof EmbedSlugRoute
   '/games/$slug': typeof GamesSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides/mortgage-vs-rent': typeof GuidesMortgageVsRentRoute
+  '/embed/': typeof EmbedIndexRoute
   '/games/': typeof GamesIndexRoute
   '/guides/': typeof GuidesIndexRoute
 }
@@ -109,13 +130,16 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/scientific-calculator': typeof ScientificCalculatorRoute
+  '/sitemap.xml': typeof SitemapDotXmlRoute
   '/terms': typeof TermsRoute
   '/c/$slug': typeof CSlugRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/embed/$slug': typeof EmbedSlugRoute
   '/games/$slug': typeof GamesSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides/mortgage-vs-rent': typeof GuidesMortgageVsRentRoute
+  '/embed': typeof EmbedIndexRoute
   '/games': typeof GamesIndexRoute
   '/guides': typeof GuidesIndexRoute
 }
@@ -125,13 +149,16 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/scientific-calculator': typeof ScientificCalculatorRoute
+  '/sitemap.xml': typeof SitemapDotXmlRoute
   '/terms': typeof TermsRoute
   '/c/$slug': typeof CSlugRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/embed/$slug': typeof EmbedSlugRoute
   '/games/$slug': typeof GamesSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/guides/mortgage-vs-rent': typeof GuidesMortgageVsRentRoute
+  '/embed/': typeof EmbedIndexRoute
   '/games/': typeof GamesIndexRoute
   '/guides/': typeof GuidesIndexRoute
 }
@@ -142,13 +169,16 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/privacy'
+    | '/scientific-calculator'
     | '/sitemap.xml'
     | '/terms'
     | '/c/$slug'
     | '/category/$slug'
+    | '/embed/$slug'
     | '/games/$slug'
     | '/guides/$slug'
     | '/guides/mortgage-vs-rent'
+    | '/embed/'
     | '/games/'
     | '/guides/'
   fileRoutesByTo: FileRoutesByTo
@@ -157,13 +187,16 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/privacy'
+    | '/scientific-calculator'
     | '/sitemap.xml'
     | '/terms'
     | '/c/$slug'
     | '/category/$slug'
+    | '/embed/$slug'
     | '/games/$slug'
     | '/guides/$slug'
     | '/guides/mortgage-vs-rent'
+    | '/embed'
     | '/games'
     | '/guides'
   id:
@@ -172,13 +205,16 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/privacy'
+    | '/scientific-calculator'
     | '/sitemap.xml'
     | '/terms'
     | '/c/$slug'
     | '/category/$slug'
+    | '/embed/$slug'
     | '/games/$slug'
     | '/guides/$slug'
     | '/guides/mortgage-vs-rent'
+    | '/embed/'
     | '/games/'
     | '/guides/'
   fileRoutesById: FileRoutesById
@@ -188,13 +224,16 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   PrivacyRoute: typeof PrivacyRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ScientificCalculatorRoute: typeof ScientificCalculatorRoute
+  SitemapDotXmlRoute: typeof SitemapDotXmlRoute
   TermsRoute: typeof TermsRoute
   CSlugRoute: typeof CSlugRoute
   CategorySlugRoute: typeof CategorySlugRoute
+  EmbedSlugRoute: typeof EmbedSlugRoute
   GamesSlugRoute: typeof GamesSlugRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   GuidesMortgageVsRentRoute: typeof GuidesMortgageVsRentRoute
+  EmbedIndexRoute: typeof EmbedIndexRoute
   GamesIndexRoute: typeof GamesIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
 }
@@ -212,7 +251,14 @@ declare module '@tanstack/react-router' {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      preLoaderRoute: typeof SitemapDotXmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scientific-calculator': {
+      id: '/scientific-calculator'
+      path: '/scientific-calculator'
+      fullPath: '/scientific-calculator'
+      preLoaderRoute: typeof ScientificCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -257,6 +303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/embed/': {
+      id: '/embed/'
+      path: '/embed'
+      fullPath: '/embed/'
+      preLoaderRoute: typeof EmbedIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/mortgage-vs-rent': {
       id: '/guides/mortgage-vs-rent'
       path: '/guides/mortgage-vs-rent'
@@ -276,6 +329,13 @@ declare module '@tanstack/react-router' {
       path: '/games/$slug'
       fullPath: '/games/$slug'
       preLoaderRoute: typeof GamesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/embed/$slug': {
+      id: '/embed/$slug'
+      path: '/embed/$slug'
+      fullPath: '/embed/$slug'
+      preLoaderRoute: typeof EmbedSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/category/$slug': {
@@ -300,13 +360,16 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   PrivacyRoute: PrivacyRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ScientificCalculatorRoute: ScientificCalculatorRoute,
+  SitemapDotXmlRoute: SitemapDotXmlRoute,
   TermsRoute: TermsRoute,
   CSlugRoute: CSlugRoute,
   CategorySlugRoute: CategorySlugRoute,
+  EmbedSlugRoute: EmbedSlugRoute,
   GamesSlugRoute: GamesSlugRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   GuidesMortgageVsRentRoute: GuidesMortgageVsRentRoute,
+  EmbedIndexRoute: EmbedIndexRoute,
   GamesIndexRoute: GamesIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
 }
@@ -315,11 +378,10 @@ export const routeTree = rootRouteImport
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
+import type { createStart } from '@tanstack/react-start'
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }
