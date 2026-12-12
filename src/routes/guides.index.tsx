@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AdSlot } from "@/components/AdSlot";
 import { GUIDES, STATIC_GUIDES } from "@/lib/guides";
 import { SITE } from "@/lib/site";
+
+const GUIDE_TOP_SLOT = import.meta.env?.VITE_AD_SLOT_GUIDE_TOP as string | undefined;
 
 const DESC =
   "Plain-English guides that explain the math behind the calculators: mortgages, compound interest, taxes, loan amortization, BMI, blood pressure, and more.";
@@ -48,6 +51,9 @@ function GuidesIndex() {
           Calculators give you a number. These plain-English guides explain where the number
           comes from, what standard formulas leave out, and how to apply the math safely.
         </p>
+
+        <AdSlot slot={GUIDE_TOP_SLOT} format="horizontal" minHeight={90} label="Sponsored" className="my-6" />
+
         <ul className="mt-8 space-y-4">
           {GUIDES.map((g) => (
             <li key={g.slug}>
