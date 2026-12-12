@@ -12,8 +12,12 @@ import {
   Sigma,
   Sparkles,
 } from "lucide-react";
+import { AdSlot } from "@/components/AdSlot";
 import { ScientificCalculatorSuite } from "@/components/ScientificCalculatorSuite";
 import { SITE } from "@/lib/site";
+
+const CALC_TOP_SLOT = import.meta.env?.VITE_AD_SLOT_CALC_TOP as string | undefined;
+const CALC_MID_SLOT = import.meta.env?.VITE_AD_SLOT_CALC_MID as string | undefined;
 
 const PAGE_PATH = "/scientific-calculator";
 const PAGE_URL = `${SITE}${PAGE_PATH}`;
@@ -171,9 +175,13 @@ function ScientificCalculatorPage() {
           </p>
         </section>
 
+        <AdSlot slot={CALC_TOP_SLOT} format="horizontal" minHeight={90} label="Sponsored" />
+
         <section aria-label="Scientific and Graphing Calculator Workspace">
           <ScientificCalculatorSuite />
         </section>
+
+        <AdSlot slot={CALC_MID_SLOT} format="auto" minHeight={250} label="Sponsored" />
 
         <section className="space-y-6 rounded-3xl border border-border bg-card p-6 sm:p-8">
           <div className="flex items-center gap-2.5">
