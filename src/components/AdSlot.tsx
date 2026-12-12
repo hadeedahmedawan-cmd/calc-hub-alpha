@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
-// Google AdSense publisher client ID and approval flag.
-// Keep VITE_ADSENSE_APPROVED unset (or false) until Google AdSense approves
-// the domain and real ad unit slot IDs are configured. That prevents empty
-// dashed placeholders and HTTP 400 ad-slot requests during review.
-const CLIENT = import.meta.env?.VITE_ADSENSE_CLIENT as string | undefined;
+const CLIENT =
+  (import.meta.env?.VITE_ADSENSE_CLIENT as string | undefined) || "ca-pub-2022406685075970";
 const APPROVED = import.meta.env?.VITE_ADSENSE_APPROVED === "true";
+
+// Shows a clean reserved "Advertisement" slot box until real AdSense units are active.
+// Set to false when you want unapproved empty boxes hidden.
+const SHOW_RESERVED_SPACE = true;
 
 declare global {
   interface Window {
@@ -24,7 +25,6 @@ type Props = {
 
 function isValidAdSlotId(slot: string | undefined): slot is string {
   if (!slot) return false;
-  // Reject dummy sequential placeholder IDs such as 1111111111..9999999999
   if (/^(\d)\1{5,}$/.test(slot.trim())) return false;
   return /^\d{6,16}$/.test(slot.trim());
 }
@@ -56,9 +56,22 @@ export function AdSlot({
     }
   }, [mounted, active]);
 
-  // Never render empty placeholder boxes or invalid slot tags prior to approval.
   if (!mounted || !active) {
-    return null;
+    if (!SHOW_RESERVED_SPACE) {
+      return null;
+    }
+    return (
+      <aside
+        aria-label={label}
+        className={
+          "my-6 flex w-full items-center justify-center rounded-xl border border-dashed border-border bg-card/60 text-xs uppercase tracking-wider text-muted-foreground " +
+          className
+        }
+        style={{ minHeight }}
+      >
+        <span>{label}</span>
+      </aside>
+    );
   }
 
   return (
