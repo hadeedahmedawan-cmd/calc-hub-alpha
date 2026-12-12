@@ -20,7 +20,8 @@ import { CookieConsent, CONSENT_STORAGE_KEY } from "@/components/CookieConsent";
 
 // Google Analytics 4 measurement ID (public by design; visible in page source).
 const GA_MEASUREMENT_ID = "G-9K8RMLW68Y";
-const ADSENSE_CLIENT = import.meta.env?.VITE_ADSENSE_CLIENT as string | undefined;
+const ADSENSE_CLIENT =
+  (import.meta.env?.VITE_ADSENSE_CLIENT as string | undefined) || "ca-pub-2022406685075970";
 
 function NotFoundComponent() {
   return (
@@ -93,7 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "description",
         content: `${ROUNDED_COUNT}+ free calculators for finance, health, converters, math, and more — no signup, runs in your browser.`,
       },
-      ...(ADSENSE_CLIENT ? [{ name: "google-adsense-account", content: ADSENSE_CLIENT }] : []),
+      { name: "google-adsense-account", content: ADSENSE_CLIENT },
       { property: "og:title", content: "CalcHub" },
       {
         property: "og:description",
@@ -125,13 +126,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var c=localStorage.getItem('${CONSENT_STORAGE_KEY}');if(c==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}`,
       },
-      ...(ADSENSE_CLIENT
-        ? [
-            {
-              children: `if(!window.location.pathname.startsWith('/embed/')){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}';s.crossOrigin='anonymous';document.head.appendChild(s);}`,
-            },
-          ]
-        : []),
+      {
+        children: `if(!window.location.pathname.startsWith('/embed/')){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}';s.crossOrigin='anonymous';document.head.appendChild(s);}`,
+      },
       {
         async: true,
         src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`,
