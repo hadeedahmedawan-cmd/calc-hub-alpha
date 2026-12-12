@@ -15,14 +15,14 @@ import {
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ScientificCalculatorSuite } from "@/components/ScientificCalculatorSuite";
-import { seoHead, SITE, SITE_NAME } from "@/lib/site";
+import { pageMeta, SITE, BRAND } from "@/lib/site";
 
 const PAGE_PATH = "/scientific-calculator";
 const PAGE_URL = `${SITE}${PAGE_PATH}`;
 
 export const Route = createFileRoute("/scientific-calculator")({
   head: () =>
-    seoHead({
+    pageMeta({
       title:
         "Scientific & Graphing Calculator — Calculus, Matrix, Complex & 2D Plotter | CalcHub",
       description:
@@ -103,7 +103,7 @@ function ScientificCalculatorPage() {
     "@graph": [
       {
         "@type": "WebApplication",
-        name: `${SITE_NAME} Scientific & Graphing Calculator`,
+        name: `${BRAND} Scientific & Graphing Calculator`,
         url: PAGE_URL,
         applicationCategory: "EducationalApplication",
         operatingSystem: "Any",
@@ -124,7 +124,7 @@ function ScientificCalculatorPage() {
         ],
         publisher: {
           "@type": "Organization",
-          name: SITE_NAME,
+          name: BRAND,
           url: SITE,
         },
       },
@@ -143,7 +143,7 @@ function ScientificCalculatorPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -152,7 +152,6 @@ function ScientificCalculatorPage() {
       <SiteHeader />
 
       <main className="flex-1 mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
-        {/* Hero Header */}
         <section className="space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
             <FlaskConical className="w-3.5 h-3.5" />
@@ -161,20 +160,18 @@ function ScientificCalculatorPage() {
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
             Scientific &amp; Graphing Calculator
           </h1>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-3xl">
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl">
             Solve complex expressions, plot 2D Cartesian, Polar &amp; Parametric curves, evaluate
             derivatives, definite integrals and limits, compute 4×4 matrix inverses, analyze
             complex numbers, and convert Base-N integers—100% locally in your browser.
           </p>
         </section>
 
-        {/* Interactive 6-Mode Calculator Suite */}
         <section aria-label="Scientific and Graphing Calculator Workspace">
           <ScientificCalculatorSuite />
         </section>
 
-        {/* Overview & Core Architecture */}
-        <section className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-6">
+        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6">
           <div className="flex items-center gap-2.5">
             <BookOpen className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
             <h2 className="text-2xl font-bold">
@@ -182,7 +179,7 @@ function ScientificCalculatorPage() {
             </h2>
           </div>
 
-          <p className="text-muted-foreground leading-relaxed">
+          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
             Unlike basic handheld-style web calculators that force you to click buttons one number
             at a time, the <strong>CalcHub Scientific &amp; Graphing Calculator</strong> combines a
             full expression parser, a 60-FPS interactive HTML5 graphing engine, a numerical calculus
@@ -225,13 +222,13 @@ function ScientificCalculatorPage() {
             ].map((card) => (
               <div
                 key={card.title}
-                className="p-4 rounded-2xl border border-border bg-muted/40 space-y-2"
+                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-2"
               >
                 <div className="flex items-center gap-2 font-bold text-sm">
                   {card.icon}
                   <span>{card.title}</span>
                 </div>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {card.desc}
                 </p>
               </div>
@@ -239,16 +236,15 @@ function ScientificCalculatorPage() {
           </div>
         </section>
 
-        {/* How to Use Step-by-Step + Formula Examples */}
-        <section className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-6">
+        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
             <h2 className="text-2xl font-bold">How to Use Each Mode (Step-by-Step)</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-muted-foreground">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 dark:text-slate-300">
             <div className="space-y-2">
-              <h3 className="font-bold text-foreground">
+              <h3 className="font-bold text-slate-900 dark:text-white">
                 Evaluating Scientific Expressions
               </h3>
               <ol className="list-decimal pl-5 space-y-1.5">
@@ -271,7 +267,7 @@ function ScientificCalculatorPage() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-bold text-foreground">
+              <h3 className="font-bold text-slate-900 dark:text-white">
                 Plotting &amp; Tracing Graphs
               </h3>
               <ol className="list-decimal pl-5 space-y-1.5">
@@ -295,7 +291,7 @@ function ScientificCalculatorPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border bg-muted/40 p-4 space-y-3">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 space-y-3">
             <h3 className="font-bold text-sm">Ready-to-Try Formula Examples</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-mono">
               {[
@@ -308,18 +304,17 @@ function ScientificCalculatorPage() {
               ].map(([formula, note]) => (
                 <div
                   key={formula}
-                  className="p-2.5 rounded-xl bg-card border border-border"
+                  className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
                 >
                   <div className="font-bold text-emerald-600 dark:text-emerald-400">{formula}</div>
-                  <div className="font-sans text-muted-foreground mt-0.5">{note}</div>
+                  <div className="font-sans text-slate-500 mt-0.5">{note}</div>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Supported Functions & Keyboard Reference */}
-        <section className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-6">
+        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6">
           <div className="flex items-center gap-2.5">
             <Keyboard className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
             <h2 className="text-2xl font-bold">Supported Functions, Constants &amp; Shortcuts</h2>
@@ -329,7 +324,7 @@ function ScientificCalculatorPage() {
             {FUNCTION_GROUPS.map((grp) => (
               <div
                 key={grp.title}
-                className="rounded-2xl border border-border p-4 space-y-2.5"
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5"
               >
                 <h3 className="font-bold text-sm">{grp.title}</h3>
                 <div className="space-y-2 text-xs">
@@ -338,7 +333,7 @@ function ScientificCalculatorPage() {
                       <code className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
                         {syntax}
                       </code>
-                      <span className="text-muted-foreground">{desc}</span>
+                      <span className="text-slate-500 dark:text-slate-400">{desc}</span>
                     </div>
                   ))}
                 </div>
@@ -346,17 +341,17 @@ function ScientificCalculatorPage() {
             ))}
           </div>
 
-          <div className="p-4 rounded-2xl bg-muted/50 text-xs sm:text-sm text-muted-foreground">
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
             <strong>Keyboard Shortcuts (Scientific Mode):</strong> Press{" "}
-            <kbd className="px-1.5 py-0.5 rounded bg-card border border-border font-mono text-xs">
+            <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs">
               Enter
             </kbd>{" "}
             to evaluate and append to Calculation Tape · Use{" "}
-            <kbd className="px-1.5 py-0.5 rounded bg-card border border-border font-mono text-xs">
+            <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs">
               ↑
             </kbd>{" "}
             /{" "}
-            <kbd className="px-1.5 py-0.5 rounded bg-card border border-border font-mono text-xs">
+            <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs">
               ↓
             </kbd>{" "}
             arrows to cycle through previous expressions · Use{" "}
@@ -365,24 +360,24 @@ function ScientificCalculatorPage() {
           </div>
         </section>
 
-        {/* FAQ */}
-        <section className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-5">
+        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5">
           <div className="flex items-center gap-2.5">
             <HelpCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
             <h2 className="text-2xl font-bold">Frequently Asked Questions</h2>
           </div>
-          <div className="divide-y divide-border">
+          <div className="divide-y divide-slate-200 dark:divide-slate-800">
             {FAQS.map((item) => (
               <div key={item.q} className="py-4 first:pt-0 last:pb-0 space-y-1.5">
                 <h3 className="font-bold text-base">{item.q}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.a}</p>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {item.a}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Related Dedicated Tools on CalcHub */}
-        <section className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-4">
+        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-4">
           <h2 className="text-xl font-bold">Related Dedicated Math &amp; Engineering Tools</h2>
           <div className="flex flex-wrap gap-2">
             {[
@@ -397,7 +392,7 @@ function ScientificCalculatorPage() {
                 key={slug}
                 to="/c/$slug"
                 params={{ slug }}
-                className="px-3.5 py-2 rounded-xl border border-border text-xs sm:text-sm font-medium hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
               >
                 {label}
               </Link>
