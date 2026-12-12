@@ -12,25 +12,15 @@ import {
   Sigma,
   Sparkles,
 } from "lucide-react";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 import { ScientificCalculatorSuite } from "@/components/ScientificCalculatorSuite";
-import { pageMeta, SITE, BRAND } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 const PAGE_PATH = "/scientific-calculator";
 const PAGE_URL = `${SITE}${PAGE_PATH}`;
-
-export const Route = createFileRoute("/scientific-calculator")({
-  head: () =>
-    pageMeta({
-      title:
-        "Scientific & Graphing Calculator — Calculus, Matrix, Complex & 2D Plotter | CalcHub",
-      description:
-        "Free advanced scientific and graphing calculator with DEG/RAD/GRAD trigonometry, 2D Cartesian/Polar/Parametric plotting, derivatives, definite integrals, limits, complex numbers, 4x4 matrices, regressions, and programmer base-N tools.",
-      path: PAGE_PATH,
-    }),
-  component: ScientificCalculatorPage,
-});
+const PAGE_TITLE =
+  "Scientific & Graphing Calculator — Calculus, Matrix, Complex & 2D Plotter | CalcHub";
+const PAGE_DESC =
+  "Free advanced scientific and graphing calculator with DEG/RAD/GRAD trigonometry, 2D Cartesian/Polar/Parametric plotting, derivatives, definite integrals, limits, complex numbers, 4x4 matrices, regressions, and programmer base-N tools.";
 
 const FUNCTION_GROUPS = [
   {
@@ -97,70 +87,84 @@ const FAQS = [
   },
 ];
 
-function ScientificCalculatorPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
+export const Route = createFileRoute("/scientific-calculator")({
+  head: () => ({
+    meta: [
+      { title: PAGE_TITLE },
+      { name: "description", content: PAGE_DESC },
+      { property: "og:title", content: PAGE_TITLE },
+      { property: "og:description", content: PAGE_DESC },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: PAGE_URL },
+      { name: "twitter:title", content: PAGE_TITLE },
+      { name: "twitter:description", content: PAGE_DESC },
+    ],
+    links: [{ rel: "canonical", href: PAGE_URL }],
+    scripts: [
       {
-        "@type": "WebApplication",
-        name: `${BRAND} Scientific & Graphing Calculator`,
-        url: PAGE_URL,
-        applicationCategory: "EducationalApplication",
-        operatingSystem: "Any",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
-        description:
-          "Full-featured scientific calculator with 2D Cartesian, Polar and Parametric graph plotting, numerical calculus (derivatives, integrals, limits, series, roots), complex numbers, 4x4 matrices, equation solvers, statistics, and programmer base-N conversions.",
-        featureList: [
-          "Expression evaluator with DEG/RAD/GRAD angle modes and exact S↔D fractions",
-          "Interactive 2D Graphing Plotter (Cartesian, Polar, Parametric, Derivative & Integral overlays)",
-          "Calculus Workbench (d/dx, d²/dx², Adaptive Simpson definite integrals, limits, summation, root finder)",
-          "Complex Number Arithmetic (rectangular & polar) and 2x2 to 4x4 Matrix Algebra",
-          "Quadratic, Cubic, Linear System Solvers and 1-Var / 2-Var Linear Regression",
-          "Programmer Base-N (DEC/HEX/BIN/OCT) & Bitwise Calculator with Physical Constants",
-        ],
-        publisher: {
-          "@type": "Organization",
-          name: BRAND,
-          url: SITE,
-        },
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: FAQS.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: f.a,
-          },
-        })),
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              name: "CalcHub Scientific & Graphing Calculator",
+              url: PAGE_URL,
+              applicationCategory: "EducationalApplication",
+              operatingSystem: "Any",
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+              description: PAGE_DESC,
+              publisher: { "@type": "Organization", name: "CalcHub", url: SITE },
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: FAQS.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Scientific & Graphing Calculator",
+                  item: PAGE_URL,
+                },
+              ],
+            },
+          ],
+        }),
       },
     ],
-  };
+  }),
+  component: ScientificCalculatorPage,
+});
 
+function ScientificCalculatorPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <main className="min-h-screen bg-background">
+      <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
+          <Link to="/" className="hover:text-foreground">
+            Home
+          </Link>
+          <span className="mx-1.5">/</span>
+          <span className="text-foreground">Scientific &amp; Graphing Calculator</span>
+        </nav>
 
-      <SiteHeader />
-
-      <main className="flex-1 mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
         <section className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
-            <FlaskConical className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
+            <FlaskConical className="h-3.5 w-3.5 text-primary" />
             All-in-One Scientific, Graphing &amp; Calculus Suite
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Scientific &amp; Graphing Calculator
           </h1>
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl">
+          <p className="max-w-3xl text-base text-muted-foreground sm:text-lg">
             Solve complex expressions, plot 2D Cartesian, Polar &amp; Parametric curves, evaluate
             derivatives, definite integrals and limits, compute 4×4 matrix inverses, analyze
             complex numbers, and convert Base-N integers—100% locally in your browser.
@@ -171,64 +175,64 @@ function ScientificCalculatorPage() {
           <ScientificCalculatorSuite />
         </section>
 
-        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6">
+        <section className="space-y-6 rounded-3xl border border-border bg-card p-6 sm:p-8">
           <div className="flex items-center gap-2.5">
-            <BookOpen className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <h2 className="text-2xl font-bold">
+            <BookOpen className="h-5 w-5 text-primary" />
+            <h2 className="text-2xl font-bold text-foreground">
               Complete Guide: Features, Accuracy &amp; How to Use
             </h2>
           </div>
 
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="leading-relaxed text-muted-foreground">
             Unlike basic handheld-style web calculators that force you to click buttons one number
             at a time, the <strong>CalcHub Scientific &amp; Graphing Calculator</strong> combines a
             full expression parser, a 60-FPS interactive HTML5 graphing engine, a numerical calculus
-            workbench, and university-level linear algebra &amp; statistics tools in a single unified
-            workspace.
+            workbench, and university-level linear algebra &amp; statistics tools in a single
+            unified workspace.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[
               {
-                icon: <Calculator className="w-5 h-5 text-emerald-600" />,
+                icon: <Calculator className="h-5 w-5 text-primary" />,
                 title: "1. Scientific & Exact Fractions",
                 desc: "Type full algebraic expressions with implicit multiplication (2pi, 3sin(x)), switch between DEG/RAD/GRAD, toggle 2nd functions, convert decimals to exact fractions (S↔D), use memory registers (MC/MR/M+/M−/MS), and recall past results from your calculation tape.",
               },
               {
-                icon: <LineChart className="w-5 h-5 text-blue-600" />,
+                icon: <LineChart className="h-5 w-5 text-primary" />,
                 title: "2. Multi-Mode 2D Graph Plotter",
                 desc: "Plot up to 5 Cartesian equations y = f(x) at once or switch to Polar r(θ) and Parametric (x(t), y(t)). Includes pan/zoom, live trace crosshair, f₁′(x) derivative overlay, shaded ∫[a,b] area, auto root detection, value table, and PNG export.",
               },
               {
-                icon: <Sigma className="w-5 h-5 text-purple-600" />,
+                icon: <Sigma className="h-5 w-5 text-primary" />,
                 title: "3. Numerical Calculus Workbench",
                 desc: "Compute 1st derivatives f′(x), 2nd derivatives f″(x), and tangent line equations using 5-point stencils; evaluate definite integrals with Adaptive Simpson quadrature; inspect left/right limits; run Σ summations & Π products; and find all real roots on [a, b].",
               },
               {
-                icon: <Layers className="w-5 h-5 text-amber-600" />,
+                icon: <Layers className="h-5 w-5 text-primary" />,
                 title: "4. Complex Numbers & 4×4 Matrices",
                 desc: "Operate on complex numbers z = a + bi (polar conversion, conjugate, powers, exp, ln, sin, cos) and 2×2 to 4×4 matrices (addition, multiplication, determinant, trace, transpose, inverse A⁻¹, RREF, rank, and Ax = b linear systems).",
               },
               {
-                icon: <Sparkles className="w-5 h-5 text-rose-600" />,
+                icon: <Sparkles className="h-5 w-5 text-primary" />,
                 title: "5. Polynomials, Systems & Stats",
                 desc: "Find real and complex roots of Quadratic and Cubic polynomials, solve 2×2 linear systems, and analyze datasets for mean, median, mode, quartiles (Q1, Q3, IQR), standard deviation, and linear regression y = mx + b with R².",
               },
               {
-                icon: <Cpu className="w-5 h-5 text-teal-600" />,
+                icon: <Cpu className="h-5 w-5 text-primary" />,
                 title: "6. Base-N Programmer & Constants",
                 desc: "Convert arbitrary integers across Decimal, Hexadecimal, Binary, and Octal simultaneously, run bitwise AND/OR/XOR/NOT/shift logic, and insert 17 built-in scientific constants like c, G, h, Nₐ, kB, and R in one click.",
               },
             ].map((card) => (
               <div
                 key={card.title}
-                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-2"
+                className="space-y-2 rounded-2xl border border-border bg-secondary/40 p-4"
               >
-                <div className="flex items-center gap-2 font-bold text-sm">
+                <div className="flex items-center gap-2 text-sm font-bold text-foreground">
                   {card.icon}
                   <span>{card.title}</span>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
                   {card.desc}
                 </p>
               </div>
@@ -236,26 +240,27 @@ function ScientificCalculatorPage() {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6">
+        <section className="space-y-6 rounded-3xl border border-border bg-card p-6 sm:p-8">
           <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <h2 className="text-2xl font-bold">How to Use Each Mode (Step-by-Step)</h2>
+            <CheckCircle2 className="h-5 w-5 text-primary" />
+            <h2 className="text-2xl font-bold text-foreground">
+              How to Use Each Mode (Step-by-Step)
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 dark:text-slate-300">
+          <div className="grid grid-cols-1 gap-6 text-sm text-muted-foreground md:grid-cols-2">
             <div className="space-y-2">
-              <h3 className="font-bold text-slate-900 dark:text-white">
-                Evaluating Scientific Expressions
-              </h3>
-              <ol className="list-decimal pl-5 space-y-1.5">
+              <h3 className="font-bold text-foreground">Evaluating Scientific Expressions</h3>
+              <ol className="list-decimal space-y-1.5 pl-5">
                 <li>
-                  Choose <strong>DEG</strong>, <strong>RAD</strong>, or <strong>GRAD</strong> in the
-                  top-right bar before running trigonometric expressions.
+                  Choose <strong>DEG</strong>, <strong>RAD</strong>, or <strong>GRAD</strong> in
+                  the top-right bar before running trigonometric expressions.
                 </li>
                 <li>
                   Type directly with your keyboard or tap buttons on the keypad. Use{" "}
-                  <strong>2nd</strong> to access inverse trig (<code className="font-mono">asin</code>
-                  ), hyperbolic (<code className="font-mono">sinh</code>), exponentials, and{" "}
+                  <strong>2nd</strong> to access inverse trig (
+                  <code className="font-mono">asin</code>), hyperbolic (
+                  <code className="font-mono">sinh</code>), exponentials, and{" "}
                   <code className="font-mono">nCr</code>/<code className="font-mono">nPr</code>.
                 </li>
                 <li>
@@ -267,10 +272,8 @@ function ScientificCalculatorPage() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-bold text-slate-900 dark:text-white">
-                Plotting &amp; Tracing Graphs
-              </h3>
-              <ol className="list-decimal pl-5 space-y-1.5">
+              <h3 className="font-bold text-foreground">Plotting &amp; Tracing Graphs</h3>
+              <ol className="list-decimal space-y-1.5 pl-5">
                 <li>
                   Switch to <strong>Graphing</strong> (or click <strong>Plot f(x)</strong> directly
                   from Scientific or Calculus mode whenever your formula uses{" "}
@@ -291,9 +294,9 @@ function ScientificCalculatorPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 space-y-3">
-            <h3 className="font-bold text-sm">Ready-to-Try Formula Examples</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-mono">
+          <div className="space-y-3 rounded-2xl border border-border bg-secondary/40 p-4">
+            <h3 className="text-sm font-bold text-foreground">Ready-to-Try Formula Examples</h3>
+            <div className="grid grid-cols-1 gap-2.5 font-mono text-xs sm:grid-cols-2 lg:grid-cols-3">
               {[
                 ["nCr(52, 5)", "5-card poker hand combinations"],
                 ["gamma(0.5)^2", "Equals π via Gamma function"],
@@ -302,38 +305,32 @@ function ScientificCalculatorPage() {
                 ["4*cos(5*theta)", "Polar 5-petal rose curve"],
                 ["sin(x)/x", "Classic limit as x → 0 (= 1)"],
               ].map(([formula, note]) => (
-                <div
-                  key={formula}
-                  className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
-                >
-                  <div className="font-bold text-emerald-600 dark:text-emerald-400">{formula}</div>
-                  <div className="font-sans text-slate-500 mt-0.5">{note}</div>
+                <div key={formula} className="rounded-xl border border-border bg-card p-2.5">
+                  <div className="font-bold text-primary">{formula}</div>
+                  <div className="mt-0.5 font-sans text-muted-foreground">{note}</div>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6">
+        <section className="space-y-6 rounded-3xl border border-border bg-card p-6 sm:p-8">
           <div className="flex items-center gap-2.5">
-            <Keyboard className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <h2 className="text-2xl font-bold">Supported Functions, Constants &amp; Shortcuts</h2>
+            <Keyboard className="h-5 w-5 text-primary" />
+            <h2 className="text-2xl font-bold text-foreground">
+              Supported Functions, Constants &amp; Shortcuts
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {FUNCTION_GROUPS.map((grp) => (
-              <div
-                key={grp.title}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5"
-              >
-                <h3 className="font-bold text-sm">{grp.title}</h3>
+              <div key={grp.title} className="space-y-2.5 rounded-2xl border border-border p-4">
+                <h3 className="text-sm font-bold text-foreground">{grp.title}</h3>
                 <div className="space-y-2 text-xs">
                   {grp.items.map(([syntax, desc]) => (
                     <div key={syntax} className="flex flex-col">
-                      <code className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
-                        {syntax}
-                      </code>
-                      <span className="text-slate-500 dark:text-slate-400">{desc}</span>
+                      <code className="font-mono font-semibold text-primary">{syntax}</code>
+                      <span className="text-muted-foreground">{desc}</span>
                     </div>
                   ))}
                 </div>
@@ -341,17 +338,17 @@ function ScientificCalculatorPage() {
             ))}
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          <div className="rounded-2xl bg-secondary/50 p-4 text-xs text-muted-foreground sm:text-sm">
             <strong>Keyboard Shortcuts (Scientific Mode):</strong> Press{" "}
-            <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs">
+            <kbd className="rounded border border-border bg-card px-1.5 py-0.5 font-mono text-xs">
               Enter
             </kbd>{" "}
             to evaluate and append to Calculation Tape · Use{" "}
-            <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs">
+            <kbd className="rounded border border-border bg-card px-1.5 py-0.5 font-mono text-xs">
               ↑
             </kbd>{" "}
             /{" "}
-            <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs">
+            <kbd className="rounded border border-border bg-card px-1.5 py-0.5 font-mono text-xs">
               ↓
             </kbd>{" "}
             arrows to cycle through previous expressions · Use{" "}
@@ -360,48 +357,46 @@ function ScientificCalculatorPage() {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5">
+        <section className="space-y-5 rounded-3xl border border-border bg-card p-6 sm:p-8">
           <div className="flex items-center gap-2.5">
-            <HelpCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <h2 className="text-2xl font-bold">Frequently Asked Questions</h2>
+            <HelpCircle className="h-5 w-5 text-primary" />
+            <h2 className="text-2xl font-bold text-foreground">Frequently Asked Questions</h2>
           </div>
-          <div className="divide-y divide-slate-200 dark:divide-slate-800">
+          <div className="divide-y divide-border">
             {FAQS.map((item) => (
-              <div key={item.q} className="py-4 first:pt-0 last:pb-0 space-y-1.5">
-                <h3 className="font-bold text-base">{item.q}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {item.a}
-                </p>
+              <div key={item.q} className="space-y-1.5 py-4 first:pt-0 last:pb-0">
+                <h3 className="text-base font-bold text-foreground">{item.q}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{item.a}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-4">
-          <h2 className="text-xl font-bold">Related Dedicated Math &amp; Engineering Tools</h2>
+        <section className="space-y-4 rounded-3xl border border-border bg-card p-6 sm:p-8">
+          <h2 className="text-xl font-bold text-foreground">
+            Related Dedicated Math &amp; Engineering Tools
+          </h2>
           <div className="flex flex-wrap gap-2">
             {[
               ["quadratic", "Quadratic Equation Solver"],
-              ["standard-deviation", "Standard Deviation Calculator"],
-              ["factorial", "Factorial, nPr & nCr"],
+              ["std-dev", "Standard Deviation Calculator"],
+              ["combinations-permutations", "Combinations & Permutations (nCr / nPr)"],
               ["ohms-law", "Ohm's Law Calculator"],
-              ["number-base", "Binary / Hex / Decimal Converter"],
+              ["base-converter", "Number Base Converter"],
               ["percentage", "Percentage Calculator"],
             ].map(([slug, label]) => (
               <Link
                 key={slug}
                 to="/c/$slug"
                 params={{ slug }}
-                className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                className="rounded-xl border border-border px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary sm:text-sm"
               >
                 {label}
               </Link>
             ))}
           </div>
         </section>
-      </main>
-
-      <SiteFooter />
-    </div>
+      </div>
+    </main>
   );
 }
