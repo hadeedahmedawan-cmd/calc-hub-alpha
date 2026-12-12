@@ -1,41 +1,41 @@
 import { Link } from "@tanstack/react-router";
 import { Calculator, ShieldCheck, Mail } from "lucide-react";
-import { CATEGORY_LIST, CALCULATOR_COUNT } from "@/lib/calculators/registry";
-import { BRAND, CONTACT_EMAIL } from "@/lib/site";
+import { ALL_CALCULATORS, slugifyCategory } from "@/lib/calculators/registry";
+import { CATEGORIES } from "@/lib/calculators/types";
+import { openCookiePreferences } from "@/components/CookieConsent";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="mt-16 border-t border-border bg-card">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="space-y-3">
             <Link to="/" className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
-                <Calculator className="w-4 h-4 text-white" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                <Calculator className="h-4 w-4" />
               </span>
-              <span className="font-bold text-lg">{BRAND}</span>
+              <span className="text-lg font-bold text-foreground">CalcHub</span>
             </Link>
-            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-              {CALCULATOR_COUNT}+ fast, accurate, privacy-first online calculators and
-              converters. All math runs locally in your browser with zero tracking of
-              inputs.
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {ALL_CALCULATORS.length}+ fast, accurate, privacy-first online calculators and
+              converters. All math runs locally in your browser with zero tracking of inputs.
             </p>
-            <div className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-              <ShieldCheck className="w-4 h-4" /> 100% Client-Side Privacy
+            <div className="flex items-center gap-2 text-xs font-medium text-primary">
+              <ShieldCheck className="h-4 w-4" /> 100% Client-Side Privacy
             </div>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold mb-3">Categories</h3>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              {CATEGORY_LIST.slice(0, 6).map((c) => (
-                <li key={c.id}>
+            <h3 className="mb-3 text-sm font-semibold text-foreground">Categories</h3>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              {CATEGORIES.slice(0, 6).map((cat) => (
+                <li key={cat}>
                   <Link
                     to="/category/$slug"
-                    params={{ slug: c.slug }}
-                    className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                    params={{ slug: slugifyCategory(cat) }}
+                    className="transition-colors hover:text-primary"
                   >
-                    {c.label}
+                    {cat}
                   </Link>
                 </li>
               ))}
@@ -43,32 +43,26 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold mb-3">More Tools</h3>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              {CATEGORY_LIST.slice(6).map((c) => (
-                <li key={c.id}>
+            <h3 className="mb-3 text-sm font-semibold text-foreground">More Tools</h3>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              {CATEGORIES.slice(6).map((cat) => (
+                <li key={cat}>
                   <Link
                     to="/category/$slug"
-                    params={{ slug: c.slug }}
-                    className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                    params={{ slug: slugifyCategory(cat) }}
+                    className="transition-colors hover:text-primary"
                   >
-                    {c.label}
+                    {cat}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link
-                  to="/guides"
-                  className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                >
+                <Link to="/guides" className="transition-colors hover:text-primary">
                   Study &amp; Money Guides
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/games"
-                  className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                >
+                <Link to="/games" className="transition-colors hover:text-primary">
                   Brain Games
                 </Link>
               </li>
@@ -76,70 +70,64 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold mb-3">Tools &amp; Company</h3>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <h3 className="mb-3 text-sm font-semibold text-foreground">Tools &amp; Company</h3>
+            <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <Link
                   to="/scientific-calculator"
-                  className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                  className="transition-colors hover:text-primary"
                 >
                   Scientific &amp; Graphing Calculator
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/about"
-                  className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                >
+                <Link to="/about" className="transition-colors hover:text-primary">
                   About &amp; Methodology
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/embed"
-                  className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                >
+                <Link to="/embed" className="transition-colors hover:text-primary">
                   Embed Calculators
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/contact"
-                  className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                >
+                <Link to="/contact" className="transition-colors hover:text-primary">
                   Contact
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/privacy"
-                  className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                >
+                <Link to="/privacy" className="transition-colors hover:text-primary">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/terms"
-                  className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                >
+                <Link to="/terms" className="transition-colors hover:text-primary">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="inline-flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                <button
+                  type="button"
+                  onClick={openCookiePreferences}
+                  className="text-left transition-colors hover:text-primary"
                 >
-                  <Mail className="w-3.5 h-3.5" /> {CONTACT_EMAIL}
+                  Cookie Preferences
+                </button>
+              </li>
+              <li>
+                <a
+                  href="mailto:hadeed.writes4u@gmail.com"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-primary"
+                >
+                  <Mail className="h-3.5 w-3.5" /> hadeed.writes4u@gmail.com
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <p>© {new Date().getFullYear()} {BRAND}. All calculations run locally in your browser.</p>
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
+          <p>© {new Date().getFullYear()} CalcHub. All calculations run locally in your browser.</p>
           <p>For informational &amp; educational purposes only.</p>
         </div>
       </div>
