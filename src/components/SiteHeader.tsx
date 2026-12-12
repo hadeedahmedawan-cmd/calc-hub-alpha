@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   Search,
@@ -13,8 +13,13 @@ import {
   Code2,
   FlaskConical,
 } from "lucide-react";
-import { ALL_CALCULATORS, CATEGORY_LIST, type CalculatorDef } from "@/lib/calculators/registry";
-import { BRAND } from "@/lib/site";
+import {
+  ALL_CALCULATORS,
+  calcsByCategory,
+  slugifyCategory,
+} from "@/lib/calculators/registry";
+import { CATEGORIES, type Calculator as CalcItem } from "@/lib/calculators/types";
+import { toneFor } from "@/lib/calculators/category-colors";
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -25,6 +30,8 @@ export function SiteHeader() {
   const searchRef = useRef<HTMLDivElement>(null);
   const catRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+
+  const grouped = useMemo(() => calcsByCategory(), []);
 
   useEffect(() => {
     const saved = localStorage.getItem("calchub-theme");
@@ -55,19 +62,18 @@ export function SiteHeader() {
     return () => document.removeEventListener("mousedown", onDown);
   }, []);
 
-  const matches =
-    query.trim().length > 1
-      ? ALL_CALCULATORS.filter((c) => {
-          const q = query.toLowerCase();
-          return (
-            c.title.toLowerCase().includes(q) ||
-            c.shortDesc.toLowerCase().includes(q) ||
-            c.keywords.some((k) => k.toLowerCase().includes(q))
-          );
-        }).slice(0, 7)
-      : [];
+  const matches = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (q.length < 2) return [];
+    return ALL_CALCULATORS.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.description.toLowerCase().includes(q) ||
+        c.category.toLowerCase().includes(q),
+    ).slice(0, 7);
+  }, [query]);
 
-  const goCalc = (c: CalculatorDef) => {
+  const goCalc = (c: CalcItem) => {
     setQuery("");
     setSearchOpen(false);
     setMobileOpen(false);
@@ -75,22 +81,21 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-sm shadow-emerald-500/20">
-            <Calculator className="w-5 h-5 text-white" />
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="flex shrink-0 items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+            <Calculator className="h-5 w-5" />
           </span>
-          <span className="font-bold text-lg tracking-tight">
-            {BRAND.slice(0, 4)}
-            <span className="text-emerald-600 dark:text-emerald-400">{BRAND.slice(4)}</span>
+          <span className="text-lg font-bold tracking-tight text-foreground">
+            Calc<span className="text-primary">Hub</span>
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden items-center gap-1 lg:flex">
           <Link
             to="/"
-            className="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap"
+            className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             Home
           </Link>
@@ -99,32 +104,34 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setCatOpen((v) => !v)}
-              className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               Calculators
               <ChevronDown
-                className={`w-4 h-4 transition-transform ${catOpen ? "rotate-180" : ""}`}
+                className={`h-4 w-4 transition-transform ${catOpen ? "rotate-180" : ""}`}
               />
             </button>
             {catOpen && (
-              <div className="absolute left-0 top-full mt-2 w-[540px] p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl grid grid-cols-2 gap-1.5 z-50">
-                {CATEGORY_LIST.map((cat) => (
+              <div className="absolute left-0 top-full z-50 mt-2 grid w-[460px] grid-cols-2 gap-1.5 rounded-2xl border border-border bg-card p-3 shadow-xl">
+                {CATEGORIES.map((cat) => (
                   <Link
-                    key={cat.id}
+                    key={cat}
                     to="/category/$slug"
-                    params={{ slug: cat.slug }}
+                    params={{ slug: slugifyCategory(cat) }}
                     onClick={() => setCatOpen(false)}
-                    className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-colors"
+                    className="flex items-center justify-between gap-2 rounded-xl p-2 text-sm transition-colors hover:bg-accent"
                   >
-                    <span className="text-base leading-none">{cat.icon}</span>
-                    <div className="min-w-0">
-                      <p className="font-semibold text-xs text-slate-900 dark:text-white truncate">
-                        {cat.label}
-                      </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                        {cat.description}
-                      </p>
-                    </div>
+                    <span className="flex items-center gap-2 truncate font-medium text-foreground">
+                      <span
+                        aria-hidden="true"
+                        className="inline-block h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: toneFor(cat) }}
+                      />
+                      <span className="truncate">{cat}</span>
+                    </span>
+                    <span className="shrink-0 text-xs text-muted-foreground">
+                      {grouped[cat]?.length ?? 0}
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -133,47 +140,47 @@ export function SiteHeader() {
 
           <Link
             to="/games"
-            className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
-            <Gamepad2 className="w-4 h-4 text-emerald-500" />
+            <Gamepad2 className="h-4 w-4 text-primary" />
             Brain Games
           </Link>
 
           <Link
             to="/guides"
-            className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
-            <BookOpen className="w-4 h-4 text-emerald-500" />
+            <BookOpen className="h-4 w-4 text-primary" />
             Guides
           </Link>
 
           <Link
             to="/embed"
-            className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
-            <Code2 className="w-4 h-4 text-emerald-500" />
+            <Code2 className="h-4 w-4 text-primary" />
             Embed
           </Link>
 
           <Link
             to="/scientific-calculator"
-            className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
-            <FlaskConical className="w-4 h-4 text-emerald-500" />
+            <FlaskConical className="h-4 w-4 text-primary" />
             Scientific Calc
           </Link>
 
           <Link
             to="/about"
-            className="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors whitespace-nowrap"
+            className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             About
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2 flex-1 lg:flex-initial justify-end">
+        <div className="flex flex-1 items-center justify-end gap-2 lg:flex-initial">
           <div className="relative w-full max-w-xs" ref={searchRef}>
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input
               type="text"
               value={query}
@@ -184,23 +191,19 @@ export function SiteHeader() {
               onFocus={() => setSearchOpen(true)}
               placeholder={`Search ${ALL_CALCULATORS.length} tools...`}
               aria-label="Search calculators"
-              className="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+              className="w-full rounded-xl border border-input bg-card py-1.5 pl-9 pr-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             />
             {searchOpen && matches.length > 0 && (
-              <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden z-50">
+              <div className="absolute right-0 z-50 mt-2 w-80 overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
                 {matches.map((c) => (
                   <button
                     key={c.slug}
                     type="button"
                     onClick={() => goCalc(c)}
-                    className="w-full text-left px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 border-b last:border-b-0 border-slate-100 dark:border-slate-800 transition-colors"
+                    className="w-full border-b border-border px-4 py-2.5 text-left transition-colors last:border-b-0 hover:bg-accent"
                   >
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                      {c.title}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                      {c.shortDesc}
-                    </p>
+                    <p className="text-sm font-semibold text-foreground">{c.name}</p>
+                    <p className="truncate text-xs text-muted-foreground">{c.description}</p>
                   </button>
                 ))}
               </div>
@@ -211,81 +214,81 @@ export function SiteHeader() {
             type="button"
             onClick={toggleDark}
             aria-label="Toggle theme"
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="rounded-xl border border-border p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
-            {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800"
+            className="rounded-xl border border-border p-2 text-foreground lg:hidden"
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
+        <div className="max-h-[80vh] space-y-2 overflow-y-auto border-t border-border bg-background px-4 py-4 lg:hidden">
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
-            className="block px-3 py-2 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-900"
+            className="block rounded-xl px-3 py-2 font-medium hover:bg-accent"
           >
             Home
           </Link>
           <Link
             to="/games"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl font-medium text-emerald-600 dark:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-900"
+            className="flex items-center gap-2 rounded-xl px-3 py-2 font-medium text-primary hover:bg-accent"
           >
-            <Gamepad2 className="w-4 h-4" /> Brain Games
+            <Gamepad2 className="h-4 w-4" /> Brain Games
           </Link>
           <Link
             to="/guides"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-900"
+            className="flex items-center gap-2 rounded-xl px-3 py-2 font-medium hover:bg-accent"
           >
-            <BookOpen className="w-4 h-4 text-emerald-500" /> Guides
+            <BookOpen className="h-4 w-4 text-primary" /> Guides
           </Link>
           <Link
             to="/embed"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-900"
+            className="flex items-center gap-2 rounded-xl px-3 py-2 font-medium hover:bg-accent"
           >
-            <Code2 className="w-4 h-4 text-emerald-500" /> Embed
+            <Code2 className="h-4 w-4 text-primary" /> Embed
           </Link>
           <Link
             to="/scientific-calculator"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl font-medium text-emerald-600 dark:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-900"
+            className="flex items-center gap-2 rounded-xl px-3 py-2 font-medium text-primary hover:bg-accent"
           >
-            <FlaskConical className="w-4 h-4" /> Scientific Calc
+            <FlaskConical className="h-4 w-4" /> Scientific Calc
           </Link>
           <Link
             to="/about"
             onClick={() => setMobileOpen(false)}
-            className="block px-3 py-2 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-slate-900"
+            className="block rounded-xl px-3 py-2 font-medium hover:bg-accent"
           >
             About
           </Link>
 
-          <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
-            <p className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <div className="border-t border-border pt-2">
+            <p className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Categories
             </p>
-            <div className="grid grid-cols-2 gap-1 mt-1">
-              {CATEGORY_LIST.map((cat) => (
+            <div className="mt-1 grid grid-cols-2 gap-1">
+              {CATEGORIES.map((cat) => (
                 <Link
-                  key={cat.id}
+                  key={cat}
                   to="/category/$slug"
-                  params={{ slug: cat.slug }}
+                  params={{ slug: slugifyCategory(cat) }}
                   onClick={() => setMobileOpen(false)}
-                  className="px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 truncate"
+                  className="truncate rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-accent"
                 >
-                  {cat.icon} {cat.label}
+                  {cat}
                 </Link>
               ))}
             </div>
