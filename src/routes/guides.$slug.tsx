@@ -1,7 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { AdSlot } from "@/components/AdSlot";
 import { GUIDE_BY_SLUG, formatUpdated, toIsoDate } from "@/lib/guides";
 import { CALC_BY_SLUG } from "@/lib/calculators/registry";
 import { SITE } from "@/lib/site";
+
+const GUIDE_MID_SLOT = import.meta.env?.VITE_AD_SLOT_GUIDE_MID as string | undefined;
 
 export const Route = createFileRoute("/guides/$slug")({
   loader: ({ params }) => {
@@ -101,6 +104,9 @@ function GuidePage() {
           By Hadeed Ahmed Awan · Last reviewed {formatUpdated(guide.updated)} · {guide.readMinutes} min read
         </p>
         <p className="mt-5 text-base leading-relaxed text-foreground">{guide.intro}</p>
+
+        <AdSlot slot={GUIDE_MID_SLOT} format="auto" minHeight={250} label="Sponsored" className="my-6" />
+
         <div className="mt-8 space-y-8 text-sm leading-relaxed text-foreground">
           {guide.sections.map((s, i) => (
             <section key={i}>
