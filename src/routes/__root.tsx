@@ -157,11 +157,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "WebSite",
               name: "CalcHub",
               url: SITE,
-              potentialAction: {
-                "@type": "SearchAction",
-                target: `${SITE}/?q={search_term_string}`,
-                "query-input": "required name=search_term_string",
-              },
             },
           ],
         }),
