@@ -287,11 +287,14 @@ function CalculatorContentSection({ content }: { content: CalculatorContentData 
 }
 
 function RelatedCalculators({ calc }: { calc: Calculator }) {
-  const related = useMemo(
-    () =>
-      ALL_CALCULATORS.filter((c) => c.category === calc.category && c.slug !== calc.slug).slice(0, 6),
-    [calc.slug, calc.category],
-  );
+  const related = useMemo(() => {
+    const sameCat = ALL_CALCULATORS.filter((c) => c.category === calc.category);
+    if (sameCat.length <= 1) return [];
+    const idx = sameCat.findIndex((c) => c.slug === calc.slug);
+    const start = idx === -1 ? 0 : idx + 1;
+    const rotated = [...sameCat.slice(start), ...sameCat.slice(0, start)];
+    return rotated.filter((c) => c.slug !== calc.slug).slice(0, 6);
+  }, [calc.slug, calc.category]);
   if (!related.length) return null;
   return (
     <section className="mt-10 border-t border-border pt-8">
