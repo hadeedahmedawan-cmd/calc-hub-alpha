@@ -123,6 +123,33 @@ export const ENRICHMENTS: Record<string, ContentEnrichment> = {
     lastReviewed: REVIEW_DATE,
     relatedGuide: { href: "/guides/2026-federal-income-tax-brackets-explained", title: "2026 Federal Income Tax Brackets Explained: Marginal vs. Effective Rate" },
   },
+  vat: {
+    formula: "Add VAT: Gross = Net × (1 + r);   Extract VAT: Net = Gross / (1 + r);   VAT = Gross − Net  (where r = VAT% / 100)",
+    extraHowItWorks: [
+      "Adding Value Added Tax (VAT) multiplies a net pre-tax price by (1 + VAT rate). For example, adding 20% UK VAT to a £100 net invoice produces £20 of VAT and a £120 gross total.",
+      "Removing VAT from a tax-inclusive price requires dividing by (1 + rate)—not subtracting the percentage directly. On a £120 VAT-inclusive receipt at 20%, dividing £120 ÷ 1.20 gives £100 net and £20 VAT (whereas subtracting 20% of £120 would mistakenly give £96).",
+      "Common standard VAT rates by region: UK 20% (reduced 5%), Germany 19%, France 20%, Netherlands and Spain 21%, Italy 22%, Ireland/Poland/Portugal 23%, Sweden/Denmark/Norway 25%, Australia/New Zealand GST 10%–15%, and UAE/Saudi GCC VAT 5%–15%.",
+    ],
+    extraFaqs: [
+      {
+        q: "Why can't I just subtract 20% to remove 20% VAT from a gross total?",
+        a: "Because the 20% VAT was calculated on the smaller net price, not the larger gross price. Dividing the gross total by 1.20 recovers the true pre-tax net figure.",
+      },
+      {
+        q: "What is the difference between zero-rated and VAT-exempt goods?",
+        a: "Both charge 0% VAT to the customer, but businesses selling zero-rated goods can usually still reclaim VAT paid on their own business expenses, whereas exempt businesses generally cannot.",
+      },
+      {
+        q: "Is VAT calculated before or after a trade discount?",
+        a: "In most VAT jurisdictions, VAT is charged on the final discounted price actually paid by the customer, not the original pre-discount list price.",
+      },
+    ],
+    sources: [
+      { label: "GOV.UK — UK VAT Rates for Goods and Services", url: "https://www.gov.uk/vat-rates" },
+      { label: "European Commission — EU VAT Rates Overview", url: "https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/vat-rates_en" },
+    ],
+    lastReviewed: "December 2026",
+  },
   "401k": {
     formula: "FV = Balance(1 + r)^n + (Employee + Employer Monthly Contribution) × [((1+r)^n − 1)/r]",
     sources: [
@@ -231,11 +258,52 @@ export const ENRICHMENTS: Record<string, ContentEnrichment> = {
   },
   "heart-rate-zones": {
     formula: "Max HR ≈ 220 − age;  Zone ranges at 50–60%, 60–70%, 70–80%, 80–90%, and 90–100% of Max HR",
+    extraHowItWorks: [
+      "Training zones split exercise intensity into five bands of estimated maximum heart rate (MHR): Zone 1 (50–60% MHR) for warm-ups and active recovery, Zone 2 (60–70% MHR) for conversational aerobic base building, Zone 3 (70–80% MHR) for steady tempo work, Zone 4 (80–90% MHR) near lactate threshold, and Zone 5 (90–100% MHR) for short peak-effort intervals.",
+      "Quick benchmark example: for a 30-year-old (estimated MHR = 190 bpm), Zone 2 spans 114–133 bpm, Zone 3 spans 133–152 bpm, and Zone 4 spans 152–171 bpm. For a 45-year-old (estimated MHR = 175 bpm), Zone 2 drops to 105–123 bpm.",
+      "Keep in mind that 220 − age is a population average with a standard deviation of roughly ±10 to 12 bpm, and heart-rate-lowering medications such as beta-blockers shift target zones downward—use perceived exertion alongside pulse readings.",
+    ],
+    extraFaqs: [
+      {
+        q: "Which heart rate zone is best for aerobic fitness and fat oxidation?",
+        a: "Zone 2 (60–70% of max heart rate, where you can still speak in full sentences) maximizes aerobic mitochondrial adaptation and lets you accumulate high weekly training volume without overtraining.",
+      },
+      {
+        q: "How accurate is the 220 minus age formula?",
+        a: "It provides a reliable starting estimate for most adults, though individual maximum heart rates vary by 10+ bpm due to genetics. Well-trained athletes often refine their zones using a supervised field test or Karvonen heart rate reserve.",
+      },
+    ],
     sources: [
       { label: "American Heart Association — Target Heart Rates Chart", url: "https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates" },
     ],
-    lastReviewed: REVIEW_DATE,
+    lastReviewed: "December 2026",
     relatedGuide: { href: "/guides/understanding-blood-pressure-numbers", title: "Understanding Blood Pressure Readings: Systolic, Diastolic, and AHA Stages" },
+  },
+  pace: {
+    formula: "Pace = Total Time / Distance;   Speed = Distance / Hours;   Finish Time = Target Distance × Pace",
+    extraHowItWorks: [
+      "Running pace measures minutes per kilometer or minutes per mile, whereas speed measures kilometers or miles per hour. Because 1 mile = 1.609344 km, a 5:00 min/km pace equals 8:03 min/mile (12.0 km/h or 7.46 mph), and a 6:00 min/km pace equals 9:39 min/mile.",
+      "Common race finish benchmarks: holding 5:00 min/km yields a 25:00 5K, 50:00 10K, 1:45:29 Half Marathon (21.1 km), and 3:30:59 Marathon (42.2 km). Holding 8:00 min/mile yields a 24:51 5K, 49:43 10K, 1:44:53 Half Marathon, and 3:29:45 Marathon.",
+      "For longer events, aim for even splits or a slight negative split (running the second half 1–2% faster than the first) rather than banking early time that spikes fatigue late in the race.",
+    ],
+    extraFaqs: [
+      {
+        q: "How do I quickly convert min/km to min/mile?",
+        a: "Multiply your pace in seconds per kilometer by 1.60934 to get seconds per mile. For example, 300 seconds (5:00/km) × 1.60934 = 482.8 seconds, or 8:03/mile.",
+      },
+      {
+        q: "Why did my GPS watch measure slightly faster pace than my official race result?",
+        a: "Official courses measure the shortest possible tangent path; weaving around runners or running wide on turns adds extra distance to your watch, making your average watch pace look faster than your chip-timed pace.",
+      },
+      {
+        q: "What are the exact Half Marathon and Marathon distances?",
+        a: "A Half Marathon is 21.0975 km (13.1094 miles) and a full Marathon is 42.195 km (26.2188 miles).",
+      },
+    ],
+    sources: [
+      { label: "NIST — Mile and Kilometer Conversion Standards", url: "https://www.nist.gov/pml/owm/metric-si/unit-conversion" },
+    ],
+    lastReviewed: "December 2026",
   },
   bac: {
     formula: "Widmark Equation: BAC = [(Standard Drinks × 5.14) / (Weight_lb × r)] − (0.015 × Hours)  (r = 0.68 M / 0.55 F)",
@@ -279,6 +347,29 @@ export const ENRICHMENTS: Record<string, ContentEnrichment> = {
     ],
     lastReviewed: REVIEW_DATE,
   },
+  quadratic: {
+    formula: "ax² + bx + c = 0   ⇒   x = (−b ± √(b² − 4ac)) / (2a),   Discriminant Δ = b² − 4ac",
+    extraHowItWorks: [
+      "The discriminant Δ = b² − 4ac determines the nature of the equation's roots before you even finish solving: if Δ > 0, the parabola crosses the x-axis twice (two distinct real roots); if Δ = 0, its vertex touches the x-axis at a single repeated root x = −b/(2a); and if Δ < 0, the parabola never crosses the x-axis, yielding two complex conjugate roots (−b ± i√|Δ|)/(2a).",
+      "Every quadratic equation also defines a parabola whose turning point (vertex) sits at h = −b/(2a) and k = a·h² + b·h + c. When a > 0 the parabola opens upward (minimum at k); when a < 0 it opens downward (maximum at k).",
+      "Quadratic models appear in projectile motion (height vs. time under gravity), stopping-distance physics, profit optimization curves, and lens or antenna geometry.",
+    ],
+    extraFaqs: [
+      {
+        q: "What does a negative discriminant mean?",
+        a: "When b² − 4ac < 0, there are no real x-intercepts. Instead, the solutions are complex numbers containing the imaginary unit i = √−1.",
+      },
+      {
+        q: "Why can't coefficient a equal zero?",
+        a: "If a = 0, the x² term disappears and the equation becomes linear (bx + c = 0), which has only one root x = −c/b and cannot be divided by 2a.",
+      },
+      {
+        q: "How do I check my quadratic roots quickly?",
+        a: "By Vieta's formulas, the sum of the two roots always equals −b/a and their product always equals c/a.",
+      },
+    ],
+    lastReviewed: "December 2026",
+  },
   "lcm-gcd": {
     formula: "GCD via Euclid's Algorithm;   LCM(a, b) = |a × b| / GCD(a, b)",
     extraHowItWorks: [
@@ -295,8 +386,23 @@ export const ENRICHMENTS: Record<string, ContentEnrichment> = {
     extraHowItWorks: [
       "Cross-multiplication solves any missing term in a proportion: if 3 parts cement mix with 5 parts sand, scaling to 12 parts cement gives (5 × 12) ÷ 3 = 20 parts sand.",
       "Useful for aspect ratios (16:9 screens), recipe scaling, map scales, gear ratios, and diluted cleaning or chemical solutions.",
+      "Common standard aspect ratios and scaling benchmarks: 16:9 widescreen matches 1920×1080 (Full HD) and 3840×2160 (4K), 4:3 matches classic 1024×768 displays, and 1:2:3 or 1:2:4 concrete mix ratios scale linearly by multiplying every part by the same batch factor.",
     ],
-    lastReviewed: REVIEW_DATE,
+    extraFaqs: [
+      {
+        q: "How do I simplify a ratio like 24:36 to lowest terms?",
+        a: "Divide both sides by their greatest common divisor (GCD). For 24 and 36, the GCD is 12, giving 24÷12 : 36÷12 = 2:3.",
+      },
+      {
+        q: "What is the difference between a ratio and a fraction?",
+        a: "A ratio such as 2:3 compares part to part (2 parts A for every 3 parts B), whereas the corresponding fraction of the whole is 2 / (2 + 3) = 2/5 (40%).",
+      },
+      {
+        q: "How do I scale a three-part ratio like 1:2:3?",
+        a: "Multiply all three terms by the exact same multiplier. To triple a 1:2:3 batch, multiply each number by 3 to get 3:6:9.",
+      },
+    ],
+    lastReviewed: "December 2026",
   },
   average: {
     formula: "Arithmetic Mean = (x₁ + x₂ + ... + xₙ) / n",
@@ -413,6 +519,33 @@ export const ENRICHMENTS: Record<string, ContentEnrichment> = {
     ],
     lastReviewed: REVIEW_DATE,
   },
+  "meeting-planner": {
+    formula: "Local Time = UTC Time + Standard Offset + DST Adjustment (per IANA Time Zone)",
+    extraHowItWorks: [
+      "Finding overlap across distant regions comes down to comparing working-day windows in each participant's local clock. Between US Eastern (ET) and London (UK), there is normally a 5-hour gap, leaving a comfortable 4-hour overlap from 9:00 AM–1:00 PM ET (2:00 PM–6:00 PM London).",
+      "Between US Pacific (PT) and South Asia (India UTC+5:30 or Pakistan UTC+5), the offset spans 12 to 13.5 hours—meaning morning calls on the US West Coast (7:30–9:30 AM PT) land in the evening in Karachi or Bengaluru (7:30–10:00 PM), while late-afternoon PT aligns with the next morning in Asia.",
+      "Watch out for two calendar traps: non-integer offsets like India (UTC+5:30), Nepal (UTC+5:45), and Newfoundland (UTC-3:30), plus mismatched Daylight Saving Time dates—North America springs forward earlier in March and falls back later in November than Europe, temporarily shifting transatlantic gaps by 1 hour for a few weeks each year.",
+    ],
+    extraFaqs: [
+      {
+        q: "Why does the time difference between New York and London change for a few weeks each year?",
+        a: "The US and Canada switch clocks on the second Sunday in March and first Sunday in November, whereas the UK and EU switch on the last Sundays of March and October. During those transition weeks, the gap shifts from 5 hours to 4 hours.",
+      },
+      {
+        q: "Which regions use half-hour or 45-minute time zone offsets?",
+        a: "Notable examples include India (UTC+5:30), Sri Lanka (UTC+5:30), Iran (UTC+3:30), Myanmar (UTC+6:30), Central Australia (UTC+9:30), Newfoundland (UTC-3:30), and Nepal (UTC+5:45).",
+      },
+      {
+        q: "What is the best time for a three-way US, Europe, and Asia call?",
+        a: "Typically 8:00–9:00 AM US Eastern time, which corresponds to early afternoon in Europe (1:00–3:00 PM) and evening in South/Southeast Asia (5:00–9:00 PM).",
+      },
+    ],
+    sources: [
+      { label: "IANA — Official Time Zone Database (tzdb)", url: "https://www.iana.org/time-zones" },
+      { label: "NIST — Official U.S. Time & UTC Reference", url: "https://time.gov/" },
+    ],
+    lastReviewed: "December 2026",
+  },
   "random-number": {
     formula: "n = min + floor(random() × (max − min + 1))",
     extraHowItWorks: [
@@ -455,6 +588,33 @@ export const ENRICHMENTS: Record<string, ContentEnrichment> = {
       "Every fractional result is automatically reduced to lowest terms using Euclid's greatest common divisor algorithm and shown alongside its decimal equivalent for woodworking, cooking, and algebra checks.",
     ],
     lastReviewed: REVIEW_DATE,
+  },
+  "cups-to-grams": {
+    formula: "Weight (g) = Volume (US cups) × 236.588 mL × Ingredient Bulk Density (g/mL)",
+    extraHowItWorks: [
+      "A cup measures volume while grams measure mass, so the same 1-cup scoop weighs dramatically differently depending on the ingredient. One US cup (236.6 mL) of water weighs ~237 g, whereas 1 cup of sifted all-purpose flour weighs only ~120 g.",
+      "Quick 1-US-cup kitchen weight benchmarks: all-purpose flour ~120 g (bread flour ~127 g), powdered/icing sugar ~120 g, cocoa powder ~85 g, rolled oats ~90 g, granulated white sugar ~200 g, packed brown sugar ~213–220 g, butter ~227 g (2 US sticks), uncooked white rice ~185–195 g, and honey or maple syrup ~340 g.",
+      "How you fill the cup matters just as much as the recipe: dipping a measuring cup straight into a flour bag compacts the flour and can pack 150 g into a single cup—25% more than fluffing, spooning, and leveling off at 120 g.",
+    ],
+    extraFaqs: [
+      {
+        q: "Is a US cup the same size as a metric cup or UK cup?",
+        a: "No. A standard US customary cup is 236.59 mL (about 240 mL in nutrition labeling), an Australian/metric cup is 250 mL, and a traditional UK imperial cup is 284 mL.",
+      },
+      {
+        q: "Why do professional baking recipes list flour and sugar in grams instead of cups?",
+        a: "Dry ingredients compress easily depending on humidity and scooping technique. Weighing on a digital kitchen scale eliminates up to 20–30% volume error so cakes and breads turn out consistently.",
+      },
+      {
+        q: "How many grams is half a cup of butter or sugar?",
+        a: "Half a US cup equals 113.5 g (1 stick) of butter and roughly 100 g of granulated white sugar.",
+      },
+    ],
+    sources: [
+      { label: "USDA FoodData Central — Standard Food Weight Reference", url: "https://fdc.nal.usda.gov/" },
+      { label: "NIST — US Customary to Metric Cooking Equivalents", url: "https://www.nist.gov/pml/owm/metric-si/unit-conversion" },
+    ],
+    lastReviewed: "December 2026",
   },
   "oven-temp": {
     formula: "°F = °C × 9/5 + 32;   Convection (fan) ≈ Standard °F − 25 °F (−15 °C)",
