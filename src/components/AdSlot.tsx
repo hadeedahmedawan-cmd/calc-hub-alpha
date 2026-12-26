@@ -6,7 +6,7 @@ const APPROVED = import.meta.env?.VITE_ADSENSE_APPROVED === "true";
 
 // Shows a clean reserved "Advertisement" slot box until real AdSense units are active.
 // Set to false when you want unapproved empty boxes hidden.
-const SHOW_RESERVED_SPACE = true;
+const SHOW_RESERVED_SPACE = false;
 
 declare global {
   interface Window {
