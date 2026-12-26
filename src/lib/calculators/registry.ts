@@ -10,6 +10,7 @@ import { healthAdditions } from "./health-additions";
 import { mathAdditions } from "./math-additions";
 import { everydayAdditions } from "./everyday-additions";
 import { miscAdditions } from "./misc-additions";
+import { nicheAdditions } from "./niche-additions";
 import { CONTENT } from "./content";
 import { ENRICHMENTS } from "./enrichments";
 
@@ -25,6 +26,7 @@ const RAW: Calculator[] = [
   ...mathAdditions,
   ...everydayAdditions,
   ...miscAdditions,
+  ...nicheAdditions,
 ];
 
 function mergeContent(slug: string, base?: CalculatorContent): CalculatorContent | undefined {
